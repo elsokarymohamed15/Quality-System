@@ -10,6 +10,8 @@ from kivy.uix.scrollview import ScrollView
 from kivy.uix.spinner import Spinner
 from kivy.uix.textinput import TextInput
 from kivy.uix.floatlayout import FloatLayout
+from kivy.core.window import Window
+Window.clearcolor = (0.95,0.96,0.98,1)
 from kivy.lang import Builder
 from kivy.utils import platform
 
@@ -17,9 +19,7 @@ try:
     import arabic_reshaper
     from bidi.algorithm import get_display
     def ar(text):
-        shaped = arabic_reshaper.reshape(str(text))
-        # على أندرويد محرك النص يعكس الاتجاه بنفسه، فلا نعكسه مرتين
-        return shaped if platform == "android" else get_display(shaped)
+        return get_display(arabic_reshaper.reshape(str(text)))
 except ImportError:
     def ar(text): return str(text)
 
@@ -105,7 +105,7 @@ class QualityApp(App):
         self.expanded = set()
 
         root = FloatLayout()
-        main = BoxLayout(orientation="vertical", padding=12, spacing=10,
+        main = BoxLayout(orientation="vertical", padding=16, spacing=14,
                          size_hint=(1,1), pos_hint={"x":0,"y":0})
         top = BoxLayout(size_hint_y=None, height=55, spacing=10, padding=(10,4))
         with top.canvas.before:
@@ -136,7 +136,7 @@ class QualityApp(App):
         self.fields_box = BoxLayout(orientation="vertical", spacing=8,
                                     size_hint_y=None)
         self.fields_box.bind(minimum_height=self.fields_box.setter("height"))
-        fields_scroll = ScrollView(size_hint_y=None, height=280)
+        fields_scroll = ScrollView(size_hint_y=None, height=340)
         fields_scroll.add_widget(self.fields_box)
         main.add_widget(fields_scroll)
         self.field_inputs = {}
@@ -150,7 +150,7 @@ class QualityApp(App):
                           background_color=(0.09,0.55,0.35,1))
         save_btn.bind(on_press=self.save_record)
         main.add_widget(save_btn)
-        btns = BoxLayout(size_hint_y=None, height=55, spacing=8)
+        btns = BoxLayout(size_hint_y=None, height=110, spacing=8)
         for label, ext in [("تصدير Word","doc"),("تصدير PDF","pdf"),("تصدير Excel","csv")]:
             b = Button(text=ar(label), font_name=FONT)
             b.bind(on_press=lambda *_, e=ext: self.export_page(e))
