@@ -12,6 +12,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11.9'
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: Cache Buildozer
         uses: actions/cache@v4
         with:
@@ -22,7 +27,7 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake autopoint gettext libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libportmidi-dev libswscale-dev libavformat-dev libavcodec-dev ffmpeg
+          sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake autopoint gettext libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libportmidi-dev libswscale-dev libavformat-dev libavcodec-dev ffmpeg
       - name: Install Buildozer
         run: pip install "pip==24.0" "buildozer==1.5.0" "cython<3.1"
       - name: Prepare python-for-android
@@ -30,7 +35,6 @@ jobs:
           git clone --depth 1 --branch v2024.01.21 https://github.com/kivy/python-for-android.git
           sed -i 's/pip install -U pip/pip install pip==24.0/; s/pip install --upgrade pip/pip install pip==24.0/' python-for-android/pythonforandroid/toolchain.py
           sed -i 's/python -m venv/python -m venv --clear/' python-for-android/pythonforandroid/toolchain.py
-          grep -n 'pip install' python-for-android/pythonforandroid/toolchain.py || true
       - name: Build APK
         run: yes | buildozer -v android debug
       - name: Upload APK
@@ -38,4 +42,3 @@ jobs:
         with:
           name: quality-system-apk
           path: bin/*.apk
-
