@@ -24,7 +24,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake autopoint gettext libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libportmidi-dev libswscale-dev libavformat-dev libavcodec-dev ffmpeg
       - name: Install Buildozer
-        run: pip install "buildozer==1.5.0" "cython<3.1"
+        run: pip install "pip==24.0" "buildozer==1.5.0" "cython<3.1"
+
       - name: Build APK
         run: yes | buildozer -v android debug
       - name: Upload APK
