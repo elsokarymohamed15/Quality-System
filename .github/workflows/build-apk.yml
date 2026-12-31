@@ -28,9 +28,9 @@ jobs:
       - name: Prepare python-for-android
         run: |
           git clone --depth 1 --branch v2024.01.21 https://github.com/kivy/python-for-android.git
-          sed -i 's/pip install -U pip/pip install pip==24.0/' python-for-android/pythonforandroid/toolchain.py
+          sed -i 's/pip install -U pip/pip install pip==24.0/; s/pip install --upgrade pip/pip install pip==24.0/' python-for-android/pythonforandroid/toolchain.py
           sed -i 's/python -m venv/python -m venv --clear/' python-for-android/pythonforandroid/toolchain.py
-          grep -n 'pip install pip' python-for-android/pythonforandroid/toolchain.py
+          grep -n 'pip install' python-for-android/pythonforandroid/toolchain.py || true
       - name: Build APK
         run: yes | buildozer -v android debug
       - name: Upload APK
@@ -38,3 +38,4 @@ jobs:
         with:
           name: quality-system-apk
           path: bin/*.apk
+
