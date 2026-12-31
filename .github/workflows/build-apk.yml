@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
 jobs:
-
-
   build:
     runs-on: ubuntu-22.04
     steps:
@@ -27,18 +25,16 @@ jobs:
           sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake autopoint gettext libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libportmidi-dev libswscale-dev libavformat-dev libavcodec-dev ffmpeg
       - name: Install Buildozer
         run: pip install "pip==24.0" "buildozer==1.5.0" "cython<3.1"
-
+      - name: Prepare python-for-android
+        run: |
+          git clone --depth 1 --branch v2024.01.21 https://github.com/kivy/python-for-android.git
+          sed -i 's/pip install -U pip/pip install pip==24.0/' python-for-android/pythonforandroid/toolchain.py
+          sed -i 's/python -m venv/python -m venv --clear/' python-for-android/pythonforandroid/toolchain.py
+          grep -n 'pip install pip' python-for-android/pythonforandroid/toolchain.py
       - name: Build APK
         run: yes | buildozer -v android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-              - name: Prepare python-for-android
-        run: |
-          git clone --depth 1 --branch v2024.01.21 https://github.com/kivy/python-for-android.git
-          sed -i 's/pip install -U pip/pip install pip==24.0/' python-for-android/pythonforandroid/toolchain.py
-          sed -i 's/python -m venv venv/python -m venv --clear venv/' python-for-android/pythonforandroid/toolchain.py
-          grep -n 'pip install pip' python-for-android/pythonforandroid/toolchain.py
-
           name: quality-system-apk
           path: bin/*.apk
